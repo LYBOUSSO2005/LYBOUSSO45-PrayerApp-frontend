@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title> Horaires de Prières</title>
+</head>
+<body>
+<div ng-controller="PrayerController" style="font-family: 'Segoe UI'; text-align: center;">
+  <h1 style="color: #2c3e50;">🕌 LY BOUSSO 45 – Horaires de Prières</h1>
+  <input type="text" ng-model="city" placeholder="Entrez une ville" />
+  <button ng-click="loadPrayers()">Rechercher</button>
+
+  <ul style="list-style: none; padding: 0;">
+    <li><strong>Fajr :</strong> {{prayers.fajr}}</li>
+    <li><strong>Dhuhr :</strong> {{prayers.dhuhr}}</li>
+    <li><strong>Asr :</strong> {{prayers.asr}}</li>
+    <li><strong>Maghrib :</strong> {{prayers.maghrib}}</li>
+    <li><strong>Isha :</strong> {{prayers.isha}}</li>
+  </ul>
+</div>
+</body>
+</html>

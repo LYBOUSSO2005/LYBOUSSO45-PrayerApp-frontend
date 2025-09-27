@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html ng-app="PrayerApp">
+<head>
+  <meta charset="UTF-8">
+  <title>LY BOUSSO 45 – Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="app/app.js"></script>
+  <script src="app/controllers/adminController.js"></script>
+  <script src="app/services/adminService.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .status {
+      font-weight: bold;
+    }
+    .validée { color: green; }
+    .rejetée { color: red; }
+    button {
+      margin-right: 10px;
+      padding: 5px 10px;
+    }
+  </style>
+</head>
+<body ng-controller="AdminController">
+  <h2>📋 Gestion des demandes</h2>
+  <div class="card" ng-repeat="demande in demandes">
+    <p><strong>{{demande.nom}}</strong> – {{demande.type}} – {{demande.email}}</p>
+    <p class="status" ng-class="{'validée': demande.status === 'validée', 'rejetée': demande.status === 'rejetée'}">
+      {{demande.status === 'validée' ? '✅ Validée' : demande.status === 'rejetée' ? '❌ Rejetée' : '⏳ En attente'}}
+    </p>
+    <button ng-click="valider(demande)">Valider</button>
+    <button ng-click="rejeter(demande)">Rejeter</button>
+  </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
